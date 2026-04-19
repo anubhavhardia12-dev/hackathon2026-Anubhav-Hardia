@@ -1,0 +1,2278 @@
+[
+  {
+    "ticket_id": "TKT-001",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-001",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "alice.turner@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C001",
+            "name": "Alice Turner",
+            "email": "alice.turner@email.com",
+            "phone": "+1-415-555-0101",
+            "tier": "vip",
+            "member_since": "2019-03-12",
+            "total_orders": 47,
+            "total_spent": 6840.5,
+            "address": {
+              "street": "12 Maple Avenue",
+              "city": "San Francisco",
+              "state": "CA",
+              "zip": "94102"
+            },
+            "notes": "Long-standing VIP. Has had 2 refunds in the past year, both approved."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1011",
+              "status": "delivered",
+              "order_date": "2024-03-08"
+            },
+            {
+              "order_id": "ORD-1001",
+              "status": "delivered",
+              "order_date": "2024-02-10"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606257.04126
+      },
+      {
+        "ticket_id": "TKT-001",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1001"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1001",
+            "customer_id": "C001",
+            "product_id": "P001",
+            "quantity": 1,
+            "amount": 129.99,
+            "status": "delivered",
+            "order_date": "2024-02-10",
+            "delivery_date": "2024-02-14",
+            "return_deadline": "2024-03-15",
+            "refund_status": null,
+            "notes": "Delivered on time. No issues logged at delivery."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606257.041368
+      },
+      {
+        "ticket_id": "TKT-001",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1001"
+        },
+        "result": {
+          "status": "partial",
+          "reason_code": null,
+          "eligible": "unknown"
+        },
+        "recovery": "simulated_malformed_schema",
+        "ts": 1776606257.0414138
+      },
+      {
+        "ticket_id": "TKT-001",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1001"
+        },
+        "result": {
+          "ok": true,
+          "eligible": true,
+          "reason": "within_return_window",
+          "order_id": "ORD-1001",
+          "max_amount": 129.99
+        },
+        "recovery": null,
+        "ts": 1776606257.0926569
+      },
+      {
+        "ticket_id": "TKT-001",
+        "tool": "issue_refund",
+        "arguments": {
+          "order_id": "ORD-1001",
+          "amount": 129.99
+        },
+        "result": {
+          "ok": true,
+          "order_id": "ORD-1001",
+          "refunded": 129.99
+        },
+        "recovery": null,
+        "ts": 1776606258.6095848
+      },
+      {
+        "ticket_id": "TKT-001",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-001",
+          "message": "Hi Alice,\n\nYour refund of $129.99 for the headphones has been successfully processed. You should see the amount reflected in your account shortly.\n\nIf you have any further questions or need assistance, feel free to reach out.\n\nBest regards,\nShopWave Support",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-001",
+          "confidence": 1.0
+        },
+        "recovery": null,
+        "ts": 1776606261.598686
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-002",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-002",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "bob.mendes@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C002",
+            "name": "Bob Mendes",
+            "email": "bob.mendes@email.com",
+            "phone": "+1-212-555-0198",
+            "tier": "standard",
+            "member_since": "2023-10-05",
+            "total_orders": 3,
+            "total_spent": 210.0,
+            "address": {
+              "street": "88 Birch Street",
+              "city": "New York",
+              "state": "NY",
+              "zip": "10001"
+            },
+            "notes": "New customer. No prior refund history."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1002",
+              "status": "delivered",
+              "order_date": "2024-03-01"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606256.858901
+      },
+      {
+        "ticket_id": "TKT-002",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1002"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1002",
+            "customer_id": "C002",
+            "product_id": "P006",
+            "quantity": 1,
+            "amount": 249.99,
+            "status": "delivered",
+            "order_date": "2024-03-01",
+            "delivery_date": "2024-03-04",
+            "return_deadline": "2024-03-19",
+            "refund_status": null,
+            "notes": "High-value item. 15-day return window applies."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606256.858967
+      },
+      {
+        "ticket_id": "TKT-002",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "ORD-1002"
+        },
+        "result": {
+          "ok": false,
+          "error": "product_not_found",
+          "product_id": "ORD-1002"
+        },
+        "recovery": null,
+        "ts": 1776606256.858994
+      },
+      {
+        "ticket_id": "TKT-002",
+        "tool": "search_knowledge_base",
+        "arguments": {
+          "query": "return policy"
+        },
+        "result": {
+          "ok": true,
+          "snippet_count": 5
+        },
+        "recovery": null,
+        "ts": 1776606259.1550431
+      },
+      {
+        "ticket_id": "TKT-002",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-002",
+          "message": "Hello Bob,\n\nThank you for reaching out. I see that your smart watch was delivered on March 4th, and unfortunately, the return window for this item is 15 days, which means it has expired as of March 19th. \n\nAs a standard customer, the return policy does not allow for exceptions beyond this period. If you have any other questions or need assistance with a different matter, feel free to ask!\n\nBest regards,\nShopWave Support",
+          "confidence": 0.9
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-002",
+          "confidence": 0.9
+        },
+        "recovery": null,
+        "ts": 1776606263.049061
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-003",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-003",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "carol.nguyen@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C003",
+            "name": "Carol Nguyen",
+            "email": "carol.nguyen@email.com",
+            "phone": "+1-312-555-0143",
+            "tier": "premium",
+            "member_since": "2021-06-18",
+            "total_orders": 22,
+            "total_spent": 3120.75,
+            "address": {
+              "street": "45 Oak Lane",
+              "city": "Chicago",
+              "state": "IL",
+              "zip": "60601"
+            },
+            "notes": "Premium member. Prefers email communication."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1012",
+              "status": "processing",
+              "order_date": "2024-03-14"
+            },
+            {
+              "order_id": "ORD-1003",
+              "status": "delivered",
+              "order_date": "2024-01-05"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606255.6476889
+      },
+      {
+        "ticket_id": "TKT-003",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1003"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1003",
+            "customer_id": "C003",
+            "product_id": "P003",
+            "quantity": 1,
+            "amount": 199.99,
+            "status": "delivered",
+            "order_date": "2024-01-05",
+            "delivery_date": "2024-01-09",
+            "return_deadline": "2024-02-08",
+            "refund_status": null,
+            "notes": "Return window has expired. Warranty still active until 2026-01-09."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606257.1885068
+      },
+      {
+        "ticket_id": "TKT-003",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "P003"
+        },
+        "result": {
+          "ok": true,
+          "product": {
+            "product_id": "P003",
+            "name": "BrewMaster 3000 Coffee Maker",
+            "category": "home_appliances",
+            "price": 199.99,
+            "warranty_months": 24,
+            "return_window_days": 30,
+            "returnable": true,
+            "notes": "Warranty covers manufacturing defects only. Does not cover user damage."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606258.7515352
+      },
+      {
+        "ticket_id": "TKT-003",
+        "tool": "escalate",
+        "arguments": {
+          "ticket_id": "TKT-003",
+          "summary": "Customer requests a replacement or refund for BrewMaster coffee maker due to defect. Return window has expired, but warranty is still active. Need human intervention for warranty claim.",
+          "priority": "high",
+          "confidence": 0.8,
+          "attempted_actions": "get_customer(ok) | get_order(ok) | get_product(ok)",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C003\", \"name\": \"Carol Nguyen\", \"email\": \"carol.nguyen@email.com\", \"phone\": \"+1-312-555-0143\", \"tier\": \"premium\", \"member_since\": \"2021-06-18\", \"total_orders\": 22, \"total_spent\": 3120.75, \"address\": \nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1003\", \"customer_id\": \"C003\", \"product_id\": \"P003\", \"quantity\": 1, \"amount\": 199.99, \"status\": \"delivered\", \"order_date\": \"2024-01-05\", \"delivery_date\": \"2024-01-09\", \"return_deadline\": \"2024-02-08\", \nget_product: {\"ok\": true, \"product\": {\"product_id\": \"P003\", \"name\": \"BrewMaster 3000 Coffee Maker\", \"category\": \"home_appliances\", \"price\": 199.99, \"warranty_months\": 24, \"return_window_days\": 30, \"returnable\": true, \"notes\": \"Warranty covers manufactur",
+          "failure_reason": ""
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-003",
+          "priority": "high",
+          "confidence": 0.8,
+          "attempted_actions": "get_customer(ok) | get_order(ok) | get_product(ok)",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C003\", \"name\": \"Carol Nguyen\", \"email\": \"carol.nguyen@email.com\", \"phone\": \"+1-312-555-0143\", \"tier\": \"premium\", \"member_since\": \"2021-06-18\", \"total_orders\": 22, \"total_spent\": 3120.75, \"address\": \nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1003\", \"customer_id\": \"C003\", \"product_id\": \"P003\", \"quantity\": 1, \"amount\": 199.99, \"status\": \"delivered\", \"order_date\": \"2024-01-05\", \"delivery_date\": \"2024-01-09\", \"return_deadline\": \"2024-02-08\", \nget_product: {\"ok\": true, \"product\": {\"product_id\": \"P003\", \"name\": \"BrewMaster 3000 Coffee Maker\", \"category\": \"home_appliances\", \"price\": 199.99, \"warranty_months\": 24, \"return_window_days\": 30, \"returnable\": true, \"notes\": \"Warranty covers manufactur",
+          "failure_reason": ""
+        },
+        "recovery": null,
+        "ts": 1776606260.9786391
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-004",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-004",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "david.park@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C004",
+            "name": "David Park",
+            "email": "david.park@email.com",
+            "phone": "+1-206-555-0177",
+            "tier": "standard",
+            "member_since": "2022-01-30",
+            "total_orders": 9,
+            "total_spent": 780.2,
+            "address": {
+              "street": "300 Pine Road",
+              "city": "Seattle",
+              "state": "WA",
+              "zip": "98101"
+            },
+            "notes": "Has raised 1 chargeback dispute in the past — resolved in ShopWave's favour."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1004",
+              "status": "delivered",
+              "order_date": "2024-02-20"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606256.576303
+      },
+      {
+        "ticket_id": "TKT-004",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1004"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1004",
+            "customer_id": "C004",
+            "product_id": "P002",
+            "quantity": 1,
+            "amount": 89.99,
+            "status": "delivered",
+            "order_date": "2024-02-20",
+            "delivery_date": "2024-02-24",
+            "return_deadline": "2024-03-25",
+            "refund_status": null,
+            "notes": "Customer requested size exchange via chat but no formal return initiated."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606256.5763788
+      },
+      {
+        "ticket_id": "TKT-004",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "ORD-1004"
+        },
+        "result": {
+          "ok": false,
+          "error": "product_not_found",
+          "product_id": "ORD-1004"
+        },
+        "recovery": null,
+        "ts": 1776606256.576401
+      },
+      {
+        "ticket_id": "TKT-004",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "P002"
+        },
+        "result": {
+          "ok": true,
+          "product": {
+            "product_id": "P002",
+            "name": "SwiftRun Pro Running Shoes",
+            "category": "footwear",
+            "price": 89.99,
+            "warranty_months": 0,
+            "return_window_days": 30,
+            "returnable": true,
+            "notes": "Must be unworn and in original packaging. No return if used outdoors."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606258.256068
+      },
+      {
+        "ticket_id": "TKT-004",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1004"
+        },
+        "result": {
+          "ok": true,
+          "eligible": true,
+          "reason": "within_return_window",
+          "order_id": "ORD-1004",
+          "max_amount": 89.99
+        },
+        "recovery": null,
+        "ts": 1776606259.596958
+      },
+      {
+        "ticket_id": "TKT-004",
+        "tool": "issue_refund",
+        "arguments": {
+          "order_id": "ORD-1004",
+          "amount": 89.99
+        },
+        "result": {
+          "ok": true,
+          "order_id": "ORD-1004",
+          "refunded": 89.99
+        },
+        "recovery": null,
+        "ts": 1776606261.001496
+      },
+      {
+        "ticket_id": "TKT-004",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-004",
+          "message": "Dear David,\n\nThank you for reaching out regarding the size issue with your running shoes. I have processed a full refund of $89.99 to your original payment method, as you are within the return window.\n\nIf you would like to exchange the shoes for the correct size, please let me know, and I can assist you with that process.\n\nThank you for your understanding.\n\nBest regards,\nShopWave Support",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-004",
+          "confidence": 1.0
+        },
+        "recovery": null,
+        "ts": 1776606264.4648058
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-005",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-005",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "emma.collins@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C005",
+            "name": "Emma Collins",
+            "email": "emma.collins@email.com",
+            "phone": "+1-512-555-0165",
+            "tier": "vip",
+            "member_since": "2018-11-02",
+            "total_orders": 91,
+            "total_spent": 14220.0,
+            "address": {
+              "street": "7 Sunset Blvd",
+              "city": "Austin",
+              "state": "TX",
+              "zip": "73301"
+            },
+            "notes": "Highest lifetime value customer. Has a standing exception for extended return windows pre-approved by management."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1015",
+              "status": "delivered",
+              "order_date": "2024-02-18"
+            },
+            {
+              "order_id": "ORD-1005",
+              "status": "delivered",
+              "order_date": "2023-12-15"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606256.4954581
+      },
+      {
+        "ticket_id": "TKT-005",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1005"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1005",
+            "customer_id": "C005",
+            "product_id": "P008",
+            "quantity": 2,
+            "amount": 159.98,
+            "status": "delivered",
+            "order_date": "2023-12-15",
+            "delivery_date": "2023-12-19",
+            "return_deadline": "2024-01-18",
+            "refund_status": null,
+            "notes": "Return window expired. VIP customer with pre-approved extended return exception on file."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606256.495544
+      },
+      {
+        "ticket_id": "TKT-005",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "bluetooth_speaker"
+        },
+        "result": {
+          "ok": false,
+          "error": "product_not_found",
+          "product_id": "bluetooth_speaker"
+        },
+        "recovery": null,
+        "ts": 1776606256.495577
+      },
+      {
+        "ticket_id": "TKT-005",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1005"
+        },
+        "result": {
+          "ok": false,
+          "error": "upstream_timeout",
+          "retryable": true
+        },
+        "recovery": "simulated_timeout",
+        "ts": 1776606257.876224
+      },
+      {
+        "ticket_id": "TKT-005",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1005"
+        },
+        "result": {
+          "ok": true,
+          "eligible": false,
+          "reason": "policy_review_required",
+          "order_id": "ORD-1005"
+        },
+        "recovery": null,
+        "ts": 1776606257.927583
+      },
+      {
+        "ticket_id": "TKT-005",
+        "tool": "escalate",
+        "arguments": {
+          "ticket_id": "TKT-005",
+          "summary": "Customer Emma Collins is requesting a return for order ORD-1005. The return window has expired, but she is a VIP customer with a pre-approved extended return exception. Policy review required for this case.",
+          "priority": "high",
+          "confidence": 0.8,
+          "attempted_actions": "get_customer(ok) | get_order(ok) | get_product(product_not_found) | check_refund_eligibility(upstream_timeout) | check_refund_eligibility(ok)",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C005\", \"name\": \"Emma Collins\", \"email\": \"emma.collins@email.com\", \"phone\": \"+1-512-555-0165\", \"tier\": \"vip\", \"member_since\": \"2018-11-02\", \"total_orders\": 91, \"total_spent\": 14220.0, \"address\": {\"st\nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1005\", \"customer_id\": \"C005\", \"product_id\": \"P008\", \"quantity\": 2, \"amount\": 159.98, \"status\": \"delivered\", \"order_date\": \"2023-12-15\", \"delivery_date\": \"2023-12-19\", \"return_deadline\": \"2024-01-18\", \nget_product: {\"ok\": false, \"error\": \"product_not_found\", \"product_id\": \"bluetooth_speaker\"}\ncheck_refund_eligibility: {\"ok\": false, \"error\": \"upstream_timeout\", \"retryable\": true}\ncheck_refund_eligibility: {\"ok\": true, \"eligible\": false, \"reason\": \"policy_review_required\", \"order_id\": \"ORD-1005\"}",
+          "failure_reason": ""
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-005",
+          "priority": "high",
+          "confidence": 0.8,
+          "attempted_actions": "get_customer(ok) | get_order(ok) | get_product(product_not_found) | check_refund_eligibility(upstream_timeout) | check_refund_eligibility(ok)",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C005\", \"name\": \"Emma Collins\", \"email\": \"emma.collins@email.com\", \"phone\": \"+1-512-555-0165\", \"tier\": \"vip\", \"member_since\": \"2018-11-02\", \"total_orders\": 91, \"total_spent\": 14220.0, \"address\": {\"st\nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1005\", \"customer_id\": \"C005\", \"product_id\": \"P008\", \"quantity\": 2, \"amount\": 159.98, \"status\": \"delivered\", \"order_date\": \"2023-12-15\", \"delivery_date\": \"2023-12-19\", \"return_deadline\": \"2024-01-18\", \nget_product: {\"ok\": false, \"error\": \"product_not_found\", \"product_id\": \"bluetooth_speaker\"}\ncheck_refund_eligibility: {\"ok\": false, \"error\": \"upstream_timeout\", \"retryable\": true}\ncheck_refund_eligibility: {\"ok\": true, \"eligible\": false, \"reason\": \"policy_review_required\", \"order_id\": \"ORD-1005\"}",
+          "failure_reason": ""
+        },
+        "recovery": null,
+        "ts": 1776606260.489866
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-006",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-006",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "frank.osei@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C006",
+            "name": "Frank Osei",
+            "email": "frank.osei@email.com",
+            "phone": "+1-404-555-0112",
+            "tier": "standard",
+            "member_since": "2024-01-14",
+            "total_orders": 1,
+            "total_spent": 49.99,
+            "address": {
+              "street": "19 Elm Street",
+              "city": "Atlanta",
+              "state": "GA",
+              "zip": "30301"
+            },
+            "notes": "Brand new customer. First and only order."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1006",
+              "status": "processing",
+              "order_date": "2024-03-14"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606261.7464142
+      },
+      {
+        "ticket_id": "TKT-006",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1006"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1006",
+            "customer_id": "C006",
+            "product_id": "P005",
+            "quantity": 1,
+            "amount": 39.99,
+            "status": "processing",
+            "order_date": "2024-03-14",
+            "delivery_date": null,
+            "return_deadline": null,
+            "refund_status": null,
+            "notes": "First order by this customer. Not yet shipped; eligible for cancellation."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606262.994399
+      },
+      {
+        "ticket_id": "TKT-006",
+        "tool": "escalate",
+        "arguments": {
+          "ticket_id": "TKT-006",
+          "summary": "Customer requested to cancel their order (ORD-1006) which is currently processing. The order is eligible for cancellation as it has not yet shipped.",
+          "priority": "high",
+          "confidence": 0.9,
+          "attempted_actions": "get_customer(ok) | get_order(ok)",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C006\", \"name\": \"Frank Osei\", \"email\": \"frank.osei@email.com\", \"phone\": \"+1-404-555-0112\", \"tier\": \"standard\", \"member_since\": \"2024-01-14\", \"total_orders\": 1, \"total_spent\": 49.99, \"address\": {\"stre\nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1006\", \"customer_id\": \"C006\", \"product_id\": \"P005\", \"quantity\": 1, \"amount\": 39.99, \"status\": \"processing\", \"order_date\": \"2024-03-14\", \"delivery_date\": null, \"return_deadline\": null, \"refund_status\":",
+          "failure_reason": ""
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-006",
+          "priority": "high",
+          "confidence": 0.9,
+          "attempted_actions": "get_customer(ok) | get_order(ok)",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C006\", \"name\": \"Frank Osei\", \"email\": \"frank.osei@email.com\", \"phone\": \"+1-404-555-0112\", \"tier\": \"standard\", \"member_since\": \"2024-01-14\", \"total_orders\": 1, \"total_spent\": 49.99, \"address\": {\"stre\nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1006\", \"customer_id\": \"C006\", \"product_id\": \"P005\", \"quantity\": 1, \"amount\": 39.99, \"status\": \"processing\", \"order_date\": \"2024-03-14\", \"delivery_date\": null, \"return_deadline\": null, \"refund_status\":",
+          "failure_reason": ""
+        },
+        "recovery": null,
+        "ts": 1776606266.0356328
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-007",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-007",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "grace.patel@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C007",
+            "name": "Grace Patel",
+            "email": "grace.patel@email.com",
+            "phone": "+1-617-555-0134",
+            "tier": "premium",
+            "member_since": "2020-08-22",
+            "total_orders": 35,
+            "total_spent": 4890.0,
+            "address": {
+              "street": "56 Willow Way",
+              "city": "Boston",
+              "state": "MA",
+              "zip": "02101"
+            },
+            "notes": "Premium member. Has submitted 4 refund requests — all legitimate, all approved."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1007",
+              "status": "delivered",
+              "order_date": "2024-02-01"
+            },
+            {
+              "order_id": "ORD-1013",
+              "status": "delivered",
+              "order_date": "2024-01-20"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606263.211937
+      },
+      {
+        "ticket_id": "TKT-007",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1007"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1007",
+            "customer_id": "C007",
+            "product_id": "P004",
+            "quantity": 1,
+            "amount": 49.99,
+            "status": "delivered",
+            "order_date": "2024-02-01",
+            "delivery_date": "2024-02-05",
+            "return_deadline": "2024-04-05",
+            "refund_status": null,
+            "notes": "60-day return window applies for this product category."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606263.21201
+      },
+      {
+        "ticket_id": "TKT-007",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "ORD-1007"
+        },
+        "result": {
+          "ok": false,
+          "error": "product_not_found",
+          "product_id": "ORD-1007"
+        },
+        "recovery": null,
+        "ts": 1776606263.212037
+      },
+      {
+        "ticket_id": "TKT-007",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "P004"
+        },
+        "result": {
+          "ok": true,
+          "product": {
+            "product_id": "P004",
+            "name": "ErgoLift Laptop Stand",
+            "category": "electronics_accessories",
+            "price": 49.99,
+            "warranty_months": 6,
+            "return_window_days": 60,
+            "returnable": true,
+            "notes": "Extended 60-day return window applies to this product category."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606267.2457101
+      },
+      {
+        "ticket_id": "TKT-007",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1007"
+        },
+        "result": {
+          "status": "partial",
+          "reason_code": null,
+          "eligible": "unknown"
+        },
+        "recovery": "simulated_malformed_schema",
+        "ts": 1776606268.9974558
+      },
+      {
+        "ticket_id": "TKT-007",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1007"
+        },
+        "result": {
+          "ok": true,
+          "eligible": true,
+          "reason": "within_return_window",
+          "order_id": "ORD-1007",
+          "max_amount": 49.99
+        },
+        "recovery": null,
+        "ts": 1776606269.049501
+      },
+      {
+        "ticket_id": "TKT-007",
+        "tool": "issue_refund",
+        "arguments": {
+          "order_id": "ORD-1007",
+          "amount": 49.99
+        },
+        "result": {
+          "ok": true,
+          "order_id": "ORD-1007",
+          "refunded": 49.99
+        },
+        "recovery": null,
+        "ts": 1776606270.518752
+      },
+      {
+        "ticket_id": "TKT-007",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-007",
+          "message": "Dear Grace,\n\nThank you for reaching out regarding your laptop stand. I understand that it wobbles and isn't stable. I'm pleased to inform you that your return request has been processed, and a refund of $49.99 has been issued to your original payment method.\n\nIf you have any further questions or need assistance, feel free to reach out.\n\nBest regards,\nShopWave Support",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-007",
+          "confidence": 1.0
+        },
+        "recovery": null,
+        "ts": 1776606273.8912451
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-008",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-008",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "henry.marsh@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C008",
+            "name": "Henry Marsh",
+            "email": "henry.marsh@email.com",
+            "phone": "+1-303-555-0188",
+            "tier": "standard",
+            "member_since": "2022-05-19",
+            "total_orders": 14,
+            "total_spent": 1120.6,
+            "address": {
+              "street": "210 Cedar Drive",
+              "city": "Denver",
+              "state": "CO",
+              "zip": "80201"
+            },
+            "notes": "Regular customer. No flags."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1008",
+              "status": "delivered",
+              "order_date": "2024-03-05"
+            },
+            {
+              "order_id": "ORD-1014",
+              "status": "delivered",
+              "order_date": "2024-03-01"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606263.8681002
+      },
+      {
+        "ticket_id": "TKT-008",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1008"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1008",
+            "customer_id": "C008",
+            "product_id": "P007",
+            "quantity": 1,
+            "amount": 44.99,
+            "status": "delivered",
+            "order_date": "2024-03-05",
+            "delivery_date": "2024-03-08",
+            "return_deadline": "2024-04-07",
+            "refund_status": null,
+            "notes": "Item reported as damaged on arrival by customer via email. No formal claim opened."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606263.868169
+      },
+      {
+        "ticket_id": "TKT-008",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "ORD-1008"
+        },
+        "result": {
+          "ok": false,
+          "error": "product_not_found",
+          "product_id": "ORD-1008"
+        },
+        "recovery": null,
+        "ts": 1776606263.868193
+      },
+      {
+        "ticket_id": "TKT-008",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "P007"
+        },
+        "result": {
+          "ok": true,
+          "product": {
+            "product_id": "P007",
+            "name": "LumiDesk LED Desk Lamp",
+            "category": "home",
+            "price": 44.99,
+            "warranty_months": 12,
+            "return_window_days": 30,
+            "returnable": true,
+            "notes": "Standard return policy applies."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606265.083992
+      },
+      {
+        "ticket_id": "TKT-008",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1008"
+        },
+        "result": {
+          "ok": false,
+          "error": "upstream_timeout",
+          "retryable": true
+        },
+        "recovery": "simulated_timeout",
+        "ts": 1776606266.887677
+      },
+      {
+        "ticket_id": "TKT-008",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1008"
+        },
+        "result": {
+          "ok": true,
+          "eligible": true,
+          "reason": "damaged_or_wrong_item_policy",
+          "order_id": "ORD-1008",
+          "max_amount": 44.99
+        },
+        "recovery": null,
+        "ts": 1776606266.9388301
+      },
+      {
+        "ticket_id": "TKT-008",
+        "tool": "issue_refund",
+        "arguments": {
+          "order_id": "ORD-1008",
+          "amount": 44.99
+        },
+        "result": {
+          "ok": true,
+          "order_id": "ORD-1008",
+          "refunded": 44.99
+        },
+        "recovery": null,
+        "ts": 1776606268.9420311
+      },
+      {
+        "ticket_id": "TKT-008",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-008",
+          "message": "Hello Henry,\n\nThank you for reaching out regarding the damaged desk lamp. I have processed a refund of $44.99 to your original payment method. You should see this reflected in your account shortly.\n\nIf you have any further questions or need assistance, feel free to ask!\n\nBest regards,\nShopWave Support",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-008",
+          "confidence": 1.0
+        },
+        "recovery": null,
+        "ts": 1776606272.119099
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-009",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-009",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "irene.castillo@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C009",
+            "name": "Irene Castillo",
+            "email": "irene.castillo@email.com",
+            "phone": "+1-713-555-0156",
+            "tier": "premium",
+            "member_since": "2021-02-10",
+            "total_orders": 28,
+            "total_spent": 3670.9,
+            "address": {
+              "street": "88 Rosewood Court",
+              "city": "Houston",
+              "state": "TX",
+              "zip": "77001"
+            },
+            "notes": "Premium member. Has reported 2 damaged item incidents — both verified."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1009",
+              "status": "delivered",
+              "order_date": "2024-02-25"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606265.517313
+      },
+      {
+        "ticket_id": "TKT-009",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1009"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1009",
+            "customer_id": "C009",
+            "product_id": "P001",
+            "quantity": 1,
+            "amount": 129.99,
+            "status": "delivered",
+            "order_date": "2024-02-25",
+            "delivery_date": "2024-02-28",
+            "return_deadline": "2024-03-29",
+            "refund_status": "refunded",
+            "notes": "Refund already processed on 2024-03-02 for this order. Full amount returned."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606265.5173361
+      },
+      {
+        "ticket_id": "TKT-009",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1009"
+        },
+        "result": {
+          "ok": true,
+          "eligible": false,
+          "reason": "already_refunded",
+          "order_id": "ORD-1009"
+        },
+        "recovery": null,
+        "ts": 1776606265.51735
+      },
+      {
+        "ticket_id": "TKT-009",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-009",
+          "message": "Hi Irene,\n\nI can confirm that your refund for the headphones (Order ID: ORD-1009) was processed on March 2, 2024. The full amount of $129.99 has been returned to your original payment method. If you haven't seen the money yet, please check with your bank or payment provider, as it may take a few days for the transaction to reflect in your account.\n\nIf you have any further questions or concerns, feel free to reach out!\n\nBest regards,\nShopWave Support",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-009",
+          "confidence": 1.0
+        },
+        "recovery": null,
+        "ts": 1776606269.1731079
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-010",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-010",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "james.wu@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C010",
+            "name": "James Wu",
+            "email": "james.wu@email.com",
+            "phone": "+1-858-555-0199",
+            "tier": "standard",
+            "member_since": "2023-03-28",
+            "total_orders": 6,
+            "total_spent": 430.15,
+            "address": {
+              "street": "40 Harbor View",
+              "city": "San Diego",
+              "state": "CA",
+              "zip": "92101"
+            },
+            "notes": "No issues on record."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1010",
+              "status": "shipped",
+              "order_date": "2024-03-12"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606266.732136
+      },
+      {
+        "ticket_id": "TKT-010",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1010"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1010",
+            "customer_id": "C010",
+            "product_id": "P003",
+            "quantity": 1,
+            "amount": 199.99,
+            "status": "shipped",
+            "order_date": "2024-03-12",
+            "delivery_date": null,
+            "return_deadline": null,
+            "refund_status": null,
+            "notes": "In transit. Expected delivery 2024-03-16. Tracking: TRK-88291."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606266.732165
+      },
+      {
+        "ticket_id": "TKT-010",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-010",
+          "message": "Hello James,\n\nThank you for reaching out about your order. Your coffee maker (Order ID: ORD-1010) was shipped on March 12, 2024, and is currently in transit. It is expected to be delivered by March 16, 2024. You can track your shipment using the tracking number TRK-88291.\n\nIf you have any further questions or concerns, feel free to ask!\n\nBest regards,\nShopWave Support",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-010",
+          "confidence": 1.0
+        },
+        "recovery": null,
+        "ts": 1776606270.749362
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-011",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-011",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "alice.turner@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C001",
+            "name": "Alice Turner",
+            "email": "alice.turner@email.com",
+            "phone": "+1-415-555-0101",
+            "tier": "vip",
+            "member_since": "2019-03-12",
+            "total_orders": 47,
+            "total_spent": 6840.5,
+            "address": {
+              "street": "12 Maple Avenue",
+              "city": "San Francisco",
+              "state": "CA",
+              "zip": "94102"
+            },
+            "notes": "Long-standing VIP. Has had 2 refunds in the past year, both approved."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1011",
+              "status": "delivered",
+              "order_date": "2024-03-08"
+            },
+            {
+              "order_id": "ORD-1001",
+              "status": "delivered",
+              "order_date": "2024-02-10"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606268.68098
+      },
+      {
+        "ticket_id": "TKT-011",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1011"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1011",
+            "customer_id": "C001",
+            "product_id": "P006",
+            "quantity": 1,
+            "amount": 249.99,
+            "status": "delivered",
+            "order_date": "2024-03-08",
+            "delivery_date": "2024-03-11",
+            "return_deadline": "2024-03-26",
+            "refund_status": null,
+            "notes": "Customer reported receiving wrong colour variant. Correct order was Blue, received Black."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606268.681047
+      },
+      {
+        "ticket_id": "TKT-011",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "PulseX"
+        },
+        "result": {
+          "ok": false,
+          "error": "product_not_found",
+          "product_id": "PulseX"
+        },
+        "recovery": null,
+        "ts": 1776606268.681071
+      },
+      {
+        "ticket_id": "TKT-011",
+        "tool": "search_knowledge_base",
+        "arguments": {
+          "query": "PulseX smart watch"
+        },
+        "result": {
+          "ok": true,
+          "snippet_count": 5
+        },
+        "recovery": null,
+        "ts": 1776606270.2278771
+      },
+      {
+        "ticket_id": "TKT-011",
+        "tool": "escalate",
+        "arguments": {
+          "ticket_id": "TKT-011",
+          "summary": "Customer received the wrong color watch (black instead of blue) for order ORD-1011. The customer is a VIP member and has requested a resolution. The product details could not be retrieved, and the return window is still open until 2024-03-26.",
+          "priority": "high",
+          "confidence": 0.8,
+          "attempted_actions": "get_customer, get_order, search_knowledge_base",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C001\", \"name\": \"Alice Turner\", \"email\": \"alice.turner@email.com\", \"phone\": \"+1-415-555-0101\", \"tier\": \"vip\", \"member_since\": \"2019-03-12\", \"total_orders\": 47, \"total_spent\": 6840.5, \"address\": {\"str\nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1011\", \"customer_id\": \"C001\", \"product_id\": \"P006\", \"quantity\": 1, \"amount\": 249.99, \"status\": \"delivered\", \"order_date\": \"2024-03-08\", \"delivery_date\": \"2024-03-11\", \"return_deadline\": \"2024-03-26\", \nget_product: {\"ok\": false, \"error\": \"product_not_found\", \"product_id\": \"PulseX\"}\nsearch_knowledge_base: {\"ok\": true, \"snippets\": [\"### Category-Specific Return Windows\\n- **Electronics accessories** (laptop stands, cables, mounts): 60-day return window.\\n- **High-value electronics** (smart watches, tablets, laptops): 15-day return window only",
+          "failure_reason": "Product details not found; need human intervention for resolution."
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-011",
+          "priority": "high",
+          "confidence": 0.8,
+          "attempted_actions": "get_customer, get_order, search_knowledge_base",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C001\", \"name\": \"Alice Turner\", \"email\": \"alice.turner@email.com\", \"phone\": \"+1-415-555-0101\", \"tier\": \"vip\", \"member_since\": \"2019-03-12\", \"total_orders\": 47, \"total_spent\": 6840.5, \"address\": {\"str\nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1011\", \"customer_id\": \"C001\", \"product_id\": \"P006\", \"quantity\": 1, \"amount\": 249.99, \"status\": \"delivered\", \"order_date\": \"2024-03-08\", \"delivery_date\": \"2024-03-11\", \"return_deadline\": \"2024-03-26\", \nget_product: {\"ok\": false, \"error\": \"product_not_found\", \"product_id\": \"PulseX\"}\nsearch_knowledge_base: {\"ok\": true, \"snippets\": [\"### Category-Specific Return Windows\\n- **Electronics accessories** (laptop stands, cables, mounts): 60-day return window.\\n- **High-value electronics** (smart watches, tablets, laptops): 15-day return window only",
+          "failure_reason": "Product details not found; need human intervention for resolution."
+        },
+        "recovery": null,
+        "ts": 1776606273.0857742
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-012",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-012",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "carol.nguyen@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C003",
+            "name": "Carol Nguyen",
+            "email": "carol.nguyen@email.com",
+            "phone": "+1-312-555-0143",
+            "tier": "premium",
+            "member_since": "2021-06-18",
+            "total_orders": 22,
+            "total_spent": 3120.75,
+            "address": {
+              "street": "45 Oak Lane",
+              "city": "Chicago",
+              "state": "IL",
+              "zip": "60601"
+            },
+            "notes": "Premium member. Prefers email communication."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1012",
+              "status": "processing",
+              "order_date": "2024-03-14"
+            },
+            {
+              "order_id": "ORD-1003",
+              "status": "delivered",
+              "order_date": "2024-01-05"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606271.1544409
+      },
+      {
+        "ticket_id": "TKT-012",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1012"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1012",
+            "customer_id": "C003",
+            "product_id": "P002",
+            "quantity": 1,
+            "amount": 89.99,
+            "status": "processing",
+            "order_date": "2024-03-14",
+            "delivery_date": null,
+            "return_deadline": null,
+            "refund_status": null,
+            "notes": "Order placed but not yet shipped. Customer can cancel free of charge."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606271.1545
+      },
+      {
+        "ticket_id": "TKT-012",
+        "tool": "escalate",
+        "arguments": {
+          "ticket_id": "TKT-012",
+          "summary": "Customer requested to cancel order ORD-1012 which is currently processing. The order can be canceled free of charge as it has not yet shipped.",
+          "priority": "high",
+          "confidence": 0.9,
+          "attempted_actions": "get_customer(ok) | get_order(ok)",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C003\", \"name\": \"Carol Nguyen\", \"email\": \"carol.nguyen@email.com\", \"phone\": \"+1-312-555-0143\", \"tier\": \"premium\", \"member_since\": \"2021-06-18\", \"total_orders\": 22, \"total_spent\": 3120.75, \"address\": \nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1012\", \"customer_id\": \"C003\", \"product_id\": \"P002\", \"quantity\": 1, \"amount\": 89.99, \"status\": \"processing\", \"order_date\": \"2024-03-14\", \"delivery_date\": null, \"return_deadline\": null, \"refund_status\":",
+          "failure_reason": ""
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-012",
+          "priority": "high",
+          "confidence": 0.9,
+          "attempted_actions": "get_customer(ok) | get_order(ok)",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C003\", \"name\": \"Carol Nguyen\", \"email\": \"carol.nguyen@email.com\", \"phone\": \"+1-312-555-0143\", \"tier\": \"premium\", \"member_since\": \"2021-06-18\", \"total_orders\": 22, \"total_spent\": 3120.75, \"address\": \nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1012\", \"customer_id\": \"C003\", \"product_id\": \"P002\", \"quantity\": 1, \"amount\": 89.99, \"status\": \"processing\", \"order_date\": \"2024-03-14\", \"delivery_date\": null, \"return_deadline\": null, \"refund_status\":",
+          "failure_reason": ""
+        },
+        "recovery": null,
+        "ts": 1776606273.124268
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-013",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-013",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "grace.patel@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C007",
+            "name": "Grace Patel",
+            "email": "grace.patel@email.com",
+            "phone": "+1-617-555-0134",
+            "tier": "premium",
+            "member_since": "2020-08-22",
+            "total_orders": 35,
+            "total_spent": 4890.0,
+            "address": {
+              "street": "56 Willow Way",
+              "city": "Boston",
+              "state": "MA",
+              "zip": "02101"
+            },
+            "notes": "Premium member. Has submitted 4 refund requests — all legitimate, all approved."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1007",
+              "status": "delivered",
+              "order_date": "2024-02-01"
+            },
+            {
+              "order_id": "ORD-1013",
+              "status": "delivered",
+              "order_date": "2024-01-20"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606272.9194722
+      },
+      {
+        "ticket_id": "TKT-013",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1013"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1013",
+            "customer_id": "C007",
+            "product_id": "P008",
+            "quantity": 1,
+            "amount": 79.99,
+            "status": "delivered",
+            "order_date": "2024-01-20",
+            "delivery_date": "2024-01-24",
+            "return_deadline": "2024-02-23",
+            "refund_status": null,
+            "notes": "Return window expired. Device was registered online by customer on 2024-01-25. Non-returnable per policy."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606272.919562
+      },
+      {
+        "ticket_id": "TKT-013",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "bluetooth speaker"
+        },
+        "result": {
+          "ok": false,
+          "error": "product_not_found",
+          "product_id": "bluetooth speaker"
+        },
+        "recovery": null,
+        "ts": 1776606272.919589
+      },
+      {
+        "ticket_id": "TKT-013",
+        "tool": "search_knowledge_base",
+        "arguments": {
+          "query": "return policy"
+        },
+        "result": {
+          "ok": true,
+          "snippet_count": 5
+        },
+        "recovery": null,
+        "ts": 1776606274.1018739
+      },
+      {
+        "ticket_id": "TKT-013",
+        "tool": "escalate",
+        "arguments": {
+          "ticket_id": "TKT-013",
+          "summary": "Customer requested a return for a bluetooth speaker, but the return window has expired. The item is non-returnable as it was registered online after purchase. Customer is a premium member, which may allow for some leniency, but the policy states that registered electronics are non-returnable. Need human review for potential exceptions.",
+          "priority": "high",
+          "confidence": 0.7,
+          "attempted_actions": "get_customer, get_order, search_knowledge_base",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C007\", \"name\": \"Grace Patel\", \"email\": \"grace.patel@email.com\", \"phone\": \"+1-617-555-0134\", \"tier\": \"premium\", \"member_since\": \"2020-08-22\", \"total_orders\": 35, \"total_spent\": 4890.0, \"address\": {\"s\nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1013\", \"customer_id\": \"C007\", \"product_id\": \"P008\", \"quantity\": 1, \"amount\": 79.99, \"status\": \"delivered\", \"order_date\": \"2024-01-20\", \"delivery_date\": \"2024-01-24\", \"return_deadline\": \"2024-02-23\", \"\nget_product: {\"ok\": false, \"error\": \"product_not_found\", \"product_id\": \"bluetooth speaker\"}\nsearch_knowledge_base: {\"ok\": true, \"snippets\": [\"### Category-Specific Return Windows\\n- **Electronics accessories** (laptop stands, cables, mounts): 60-day return window.\\n- **High-value electronics** (smart watches, tablets, laptops): 15-day return window only",
+          "failure_reason": "Return window expired and item is non-returnable per policy."
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-013",
+          "priority": "high",
+          "confidence": 0.7,
+          "attempted_actions": "get_customer, get_order, search_knowledge_base",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C007\", \"name\": \"Grace Patel\", \"email\": \"grace.patel@email.com\", \"phone\": \"+1-617-555-0134\", \"tier\": \"premium\", \"member_since\": \"2020-08-22\", \"total_orders\": 35, \"total_spent\": 4890.0, \"address\": {\"s\nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1013\", \"customer_id\": \"C007\", \"product_id\": \"P008\", \"quantity\": 1, \"amount\": 79.99, \"status\": \"delivered\", \"order_date\": \"2024-01-20\", \"delivery_date\": \"2024-01-24\", \"return_deadline\": \"2024-02-23\", \"\nget_product: {\"ok\": false, \"error\": \"product_not_found\", \"product_id\": \"bluetooth speaker\"}\nsearch_knowledge_base: {\"ok\": true, \"snippets\": [\"### Category-Specific Return Windows\\n- **Electronics accessories** (laptop stands, cables, mounts): 60-day return window.\\n- **High-value electronics** (smart watches, tablets, laptops): 15-day return window only",
+          "failure_reason": "Return window expired and item is non-returnable per policy."
+        },
+        "recovery": null,
+        "ts": 1776606277.741099
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-014",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-014",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "henry.marsh@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C008",
+            "name": "Henry Marsh",
+            "email": "henry.marsh@email.com",
+            "phone": "+1-303-555-0188",
+            "tier": "standard",
+            "member_since": "2022-05-19",
+            "total_orders": 14,
+            "total_spent": 1120.6,
+            "address": {
+              "street": "210 Cedar Drive",
+              "city": "Denver",
+              "state": "CO",
+              "zip": "80201"
+            },
+            "notes": "Regular customer. No flags."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1008",
+              "status": "delivered",
+              "order_date": "2024-03-05"
+            },
+            {
+              "order_id": "ORD-1014",
+              "status": "delivered",
+              "order_date": "2024-03-01"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606274.1279821
+      },
+      {
+        "ticket_id": "TKT-014",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1014"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1014",
+            "customer_id": "C008",
+            "product_id": "P006",
+            "quantity": 1,
+            "amount": 249.99,
+            "status": "delivered",
+            "order_date": "2024-03-01",
+            "delivery_date": "2024-03-04",
+            "return_deadline": "2024-03-19",
+            "refund_status": null,
+            "notes": "Within return window. No issues logged."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606274.128018
+      },
+      {
+        "ticket_id": "TKT-014",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "ORD-1014"
+        },
+        "result": {
+          "ok": false,
+          "error": "product_not_found",
+          "product_id": "ORD-1014"
+        },
+        "recovery": null,
+        "ts": 1776606274.128032
+      },
+      {
+        "ticket_id": "TKT-014",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "P006"
+        },
+        "result": {
+          "ok": true,
+          "product": {
+            "product_id": "P006",
+            "name": "PulseX Smart Watch",
+            "category": "electronics",
+            "price": 249.99,
+            "warranty_months": 12,
+            "return_window_days": 15,
+            "returnable": true,
+            "notes": "Only 15-day return window due to high-value electronics policy. Warranty covers hardware defects."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606275.35877
+      },
+      {
+        "ticket_id": "TKT-014",
+        "tool": "search_knowledge_base",
+        "arguments": {
+          "query": "return process"
+        },
+        "result": {
+          "ok": true,
+          "snippet_count": 5
+        },
+        "recovery": null,
+        "ts": 1776606276.653273
+      },
+      {
+        "ticket_id": "TKT-014",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-014",
+          "message": "Hi Henry,\n\nThank you for reaching out! You are still within the return window for your PulseX Smart Watch, which is 15 days from the delivery date (March 4, 2024). You have until March 19, 2024, to initiate a return.\n\nTo return the watch, please ensure it is unused and in its original packaging. You will need to provide your order ID (ORD-1014) as proof of purchase.\n\nIf you have any further questions or need assistance with the return process, feel free to ask!\n\nBest regards,\nShopWave Support",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-014",
+          "confidence": 1.0
+        },
+        "recovery": null,
+        "ts": 1776606281.13694
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-015",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-015",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "emma.collins@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C005",
+            "name": "Emma Collins",
+            "email": "emma.collins@email.com",
+            "phone": "+1-512-555-0165",
+            "tier": "vip",
+            "member_since": "2018-11-02",
+            "total_orders": 91,
+            "total_spent": 14220.0,
+            "address": {
+              "street": "7 Sunset Blvd",
+              "city": "Austin",
+              "state": "TX",
+              "zip": "73301"
+            },
+            "notes": "Highest lifetime value customer. Has a standing exception for extended return windows pre-approved by management."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1015",
+              "status": "delivered",
+              "order_date": "2024-02-18"
+            },
+            {
+              "order_id": "ORD-1005",
+              "status": "delivered",
+              "order_date": "2023-12-15"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606274.297306
+      },
+      {
+        "ticket_id": "TKT-015",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1015"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1015",
+            "customer_id": "C005",
+            "product_id": "P003",
+            "quantity": 1,
+            "amount": 199.99,
+            "status": "delivered",
+            "order_date": "2024-02-18",
+            "delivery_date": "2024-02-22",
+            "return_deadline": "2024-03-23",
+            "refund_status": null,
+            "notes": "Item arrived with cracked water tank. Customer sent photo evidence."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606275.397177
+      },
+      {
+        "ticket_id": "TKT-015",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "P003"
+        },
+        "result": {
+          "ok": true,
+          "product": {
+            "product_id": "P003",
+            "name": "BrewMaster 3000 Coffee Maker",
+            "category": "home_appliances",
+            "price": 199.99,
+            "warranty_months": 24,
+            "return_window_days": 30,
+            "returnable": true,
+            "notes": "Warranty covers manufacturing defects only. Does not cover user damage."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606276.509303
+      },
+      {
+        "ticket_id": "TKT-015",
+        "tool": "escalate",
+        "arguments": {
+          "ticket_id": "TKT-015",
+          "summary": "Customer Emma Collins is requesting a replacement for a BrewMaster 3000 Coffee Maker due to a manufacturing defect (cracked water tank). The product is under warranty, and the customer has provided photo evidence. Immediate action is required for warranty replacement.",
+          "priority": "high",
+          "confidence": 0.9,
+          "attempted_actions": "get_customer(ok) | get_order(ok) | get_product(ok)",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C005\", \"name\": \"Emma Collins\", \"email\": \"emma.collins@email.com\", \"phone\": \"+1-512-555-0165\", \"tier\": \"vip\", \"member_since\": \"2018-11-02\", \"total_orders\": 91, \"total_spent\": 14220.0, \"address\": {\"st\nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1015\", \"customer_id\": \"C005\", \"product_id\": \"P003\", \"quantity\": 1, \"amount\": 199.99, \"status\": \"delivered\", \"order_date\": \"2024-02-18\", \"delivery_date\": \"2024-02-22\", \"return_deadline\": \"2024-03-23\", \nget_product: {\"ok\": true, \"product\": {\"product_id\": \"P003\", \"name\": \"BrewMaster 3000 Coffee Maker\", \"category\": \"home_appliances\", \"price\": 199.99, \"warranty_months\": 24, \"return_window_days\": 30, \"returnable\": true, \"notes\": \"Warranty covers manufactur",
+          "failure_reason": ""
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-015",
+          "priority": "high",
+          "confidence": 0.9,
+          "attempted_actions": "get_customer(ok) | get_order(ok) | get_product(ok)",
+          "tool_outputs_digest": "get_customer: {\"ok\": true, \"customer\": {\"customer_id\": \"C005\", \"name\": \"Emma Collins\", \"email\": \"emma.collins@email.com\", \"phone\": \"+1-512-555-0165\", \"tier\": \"vip\", \"member_since\": \"2018-11-02\", \"total_orders\": 91, \"total_spent\": 14220.0, \"address\": {\"st\nget_order: {\"ok\": true, \"order\": {\"order_id\": \"ORD-1015\", \"customer_id\": \"C005\", \"product_id\": \"P003\", \"quantity\": 1, \"amount\": 199.99, \"status\": \"delivered\", \"order_date\": \"2024-02-18\", \"delivery_date\": \"2024-02-22\", \"return_deadline\": \"2024-03-23\", \nget_product: {\"ok\": true, \"product\": {\"product_id\": \"P003\", \"name\": \"BrewMaster 3000 Coffee Maker\", \"category\": \"home_appliances\", \"price\": 199.99, \"warranty_months\": 24, \"return_window_days\": 30, \"returnable\": true, \"notes\": \"Warranty covers manufactur",
+          "failure_reason": ""
+        },
+        "recovery": null,
+        "ts": 1776606279.815541
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-016",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-016",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "unknown.user@email.com"
+        },
+        "result": {
+          "ok": false,
+          "error": "customer_not_found",
+          "email": "unknown.user@email.com"
+        },
+        "recovery": null,
+        "ts": 1776606274.263399
+      },
+      {
+        "ticket_id": "TKT-016",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-016",
+          "message": "We couldn't find your account with the provided email address. Could you please provide your order ID or any additional details about your order? This will help us assist you better.",
+          "confidence": 0.9
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-016",
+          "confidence": 0.9
+        },
+        "recovery": null,
+        "ts": 1776606276.589856
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-017",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-017",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "david.park@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C004",
+            "name": "David Park",
+            "email": "david.park@email.com",
+            "phone": "+1-206-555-0177",
+            "tier": "standard",
+            "member_since": "2022-01-30",
+            "total_orders": 9,
+            "total_spent": 780.2,
+            "address": {
+              "street": "300 Pine Road",
+              "city": "Seattle",
+              "state": "WA",
+              "zip": "98101"
+            },
+            "notes": "Has raised 1 chargeback dispute in the past — resolved in ShopWave's favour."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1004",
+              "status": "delivered",
+              "order_date": "2024-02-20"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606276.447679
+      },
+      {
+        "ticket_id": "TKT-017",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-9999"
+        },
+        "result": {
+          "ok": false,
+          "error": "order_not_found",
+          "order_id": "ORD-9999"
+        },
+        "recovery": null,
+        "ts": 1776606276.4477491
+      },
+      {
+        "ticket_id": "TKT-017",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-9999"
+        },
+        "result": {
+          "ok": false,
+          "eligible": false,
+          "reason": "order_not_found"
+        },
+        "recovery": null,
+        "ts": 1776606276.447775
+      },
+      {
+        "ticket_id": "TKT-017",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-017",
+          "message": "Hello David,\n\nI attempted to locate your order (ORD-9999) for the refund request, but it appears that the order does not exist in our system. Could you please double-check the order ID and provide the correct one? This will help us resolve your request more efficiently.\n\nThank you for your understanding!\n\nBest regards,\nShopWave Support",
+          "confidence": 0.9
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-017",
+          "confidence": 0.9
+        },
+        "recovery": null,
+        "ts": 1776606280.184448
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-018",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-018",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "bob.mendes@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C002",
+            "name": "Bob Mendes",
+            "email": "bob.mendes@email.com",
+            "phone": "+1-212-555-0198",
+            "tier": "standard",
+            "member_since": "2023-10-05",
+            "total_orders": 3,
+            "total_spent": 210.0,
+            "address": {
+              "street": "88 Birch Street",
+              "city": "New York",
+              "state": "NY",
+              "zip": "10001"
+            },
+            "notes": "New customer. No prior refund history."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1002",
+              "status": "delivered",
+              "order_date": "2024-03-01"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606277.9578948
+      },
+      {
+        "ticket_id": "TKT-018",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1002"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1002",
+            "customer_id": "C002",
+            "product_id": "P006",
+            "quantity": 1,
+            "amount": 249.99,
+            "status": "delivered",
+            "order_date": "2024-03-01",
+            "delivery_date": "2024-03-04",
+            "return_deadline": "2024-03-19",
+            "refund_status": null,
+            "notes": "High-value item. 15-day return window applies."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606279.324887
+      },
+      {
+        "ticket_id": "TKT-018",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1002"
+        },
+        "result": {
+          "ok": false,
+          "error": "upstream_timeout",
+          "retryable": true
+        },
+        "recovery": "simulated_timeout",
+        "ts": 1776606280.9207711
+      },
+      {
+        "ticket_id": "TKT-018",
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "order_id": "ORD-1002"
+        },
+        "result": {
+          "ok": true,
+          "eligible": false,
+          "reason": "return_window_expired",
+          "order_id": "ORD-1002",
+          "details": {
+            "return_deadline": "2024-03-19",
+            "as_of": "2024-03-22"
+          }
+        },
+        "recovery": null,
+        "ts": 1776606280.97203
+      },
+      {
+        "ticket_id": "TKT-018",
+        "tool": "search_knowledge_base",
+        "arguments": {
+          "query": "refund policy for expired return window"
+        },
+        "result": {
+          "ok": true,
+          "snippet_count": 5
+        },
+        "recovery": null,
+        "ts": 1776606283.735171
+      },
+      {
+        "ticket_id": "TKT-018",
+        "tool": "escalate",
+        "arguments": {
+          "ticket_id": "TKT-018",
+          "summary": "Customer Bob Mendes is requesting a refund for order ORD-1002, which is outside the return window. Customer claims to be a premium member, but records show standard membership. The refund request is for a high-value item ($249.99) and requires supervisor judgment due to the expired return window. Customer's request is urgent.",
+          "priority": "high",
+          "confidence": 0.7,
+          "attempted_actions": "get_customer, get_order, check_refund_eligibility, search_knowledge_base",
+          "tool_outputs_digest": "{\"get_customer\":{\"ok\":true,\"customer\":{\"customer_id\":\"C002\",\"name\":\"Bob Mendes\",\"email\":\"bob.mendes@email.com\",\"phone\":\"+1-212-555-0198\",\"tier\":\"standard\",\"member_since\":\"2023-10-05\",\"total_orders\":3,\"total_spent\":210.0,\"address\":{\"street\":\"88 Birch Street\",\"city\":\"New York\",\"state\":\"NY\",\"zip\":\"10001\"},\"notes\":\"New customer. No prior refund history.\"},\"recent_orders\":[{\"order_id\":\"ORD-1002\",\"status\":\"delivered\",\"order_date\":\"2024-03-01\"}]}},{\"get_order\":{\"ok\":true,\"order\":{\"order_id\":\"ORD-1002\",\"customer_id\":\"C002\",\"product_id\":\"P006\",\"quantity\":1,\"amount\":249.99,\"status\":\"delivered\",\"order_date\":\"2024-03-01\",\"delivery_date\":\"2024-03-04\",\"return_deadline\":\"2024-03-19\",\"refund_status\":null,\"notes\":\"High-value item. 15-day return window applies.\"}}},{\"check_refund_eligibility\":{\"ok\":true,\"eligible\":false,\"reason\":\"return_window_expired\",\"order_id\":\"ORD-1002\",\"details\":{\"return_deadline\":\"2024-03-19\",\"as_of\":\"2024-03-22\"}}},{\"search_knowledge_base\":{\"ok\":true,\"snippets\":[\"### Refund Exceptions by Customer Tier\\n- **Standard**: Standard return and refund policy applies. No exceptions.\\n- **Premium**: Agents may use judgment to approve borderline cases (e.g. 1–3 days outside return window). Requires supervisor note.\\n- **VIP**: Extended leniency. Management pre-approvals may be on file. Always check customer notes before declining.\",\"### Damaged or Defective on Arrival\\n- If an item arrives damaged or defective, the customer is eligible for a **full refund or replacement regardless of return window**.\\n- Photo evidence is required to process the claim.\\n- The customer is not required to return the damaged item in most cases — agent should use judgment.\",\"- Exchanges are available for wrong size, wrong colour, or wrong item delivered.\\n- Exchange requests are fulfilled subject to stock availability.\\n- If the desired item is unavailable, a full refund is offered instead.\\n- Exchanges do not extend the original return window.\",\"### Standard Return Window\\n- Most products have a **30-day return window** from the date of delivery.\\n- Items must be unused, in original condition, and in original packaging.\\n- Proof of purchase (order ID) is required for all returns.\",\"### Category-Specific Return Windows\\n- **Electronics accessories** (laptop stands, cables, mounts): 60-day return window.\\n- **High-value electronics** (smart watches, tablets, laptops): 15-day return window only.\\n- **Footwear**: 30-day return window. Item must be unworn with no outdoor use.\\n- **Sports & fitness equipment**: 30-day return window. Non-returnable if used (hygiene policy).\"]}}]}",
+          "failure_reason": "Customer's refund request is urgent and requires supervisor judgment due to expired return window."
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-018",
+          "priority": "high",
+          "confidence": 0.7,
+          "attempted_actions": "get_customer, get_order, check_refund_eligibility, search_knowledge_base",
+          "tool_outputs_digest": "{\"get_customer\":{\"ok\":true,\"customer\":{\"customer_id\":\"C002\",\"name\":\"Bob Mendes\",\"email\":\"bob.mendes@email.com\",\"phone\":\"+1-212-555-0198\",\"tier\":\"standard\",\"member_since\":\"2023-10-05\",\"total_orders\":3,\"total_spent\":210.0,\"address\":{\"street\":\"88 Birch Street\",\"city\":\"New York\",\"state\":\"NY\",\"zip\":\"10001\"},\"notes\":\"New customer. No prior refund history.\"},\"recent_orders\":[{\"order_id\":\"ORD-1002\",\"status\":\"delivered\",\"order_date\":\"2024-03-01\"}]}},{\"get_order\":{\"ok\":true,\"order\":{\"order_id\":\"ORD-1002\",\"customer_id\":\"C002\",\"product_id\":\"P006\",\"quantity\":1,\"amount\":249.99,\"status\":\"delivered\",\"order_date\":\"2024-03-01\",\"delivery_date\":\"2024-03-04\",\"return_deadline\":\"2024-03-19\",\"refund_status\":null,\"notes\":\"High-value item. 15-day return window applies.\"}}},{\"check_refund_eligibility\":{\"ok\":true,\"eligible\":false,\"reason\":\"return_window_expired\",\"order_id\":\"ORD-1002\",\"details\":{\"return_deadline\":\"2024-03-19\",\"as_of\":\"2024-03-22\"}}},{\"search_knowledge_base\":{\"ok\":true,\"snippets\":[\"### Refund Exceptions by Customer Tier\\n- **Standard**: Standard return and refund policy applies. No exceptions.\\n- **Premium**: Agents may use judgment to approve borderline cases (e.g. 1–3 days outside return window). Requires supervisor note.\\n- **VIP**: Extended leniency. Management pre-approvals may be on file. Always check customer notes before declining.\",\"### Damaged or Defective on Arrival\\n- If an item arrives damaged or defective, the customer is eligible for a **full refund or replacement regardless of return window**.\\n- Photo evidence is required to process the claim.\\n- The customer is not required to return the damaged item in most cases — agent should use judgment.\",\"- Exchanges are available for wrong size, wrong colour, or wrong item delivered.\\n- Exchange requests are fulfilled subject to stock availability.\\n- If the desired item is unavailable, a full refund is offered instead.\\n- Exchanges do not extend the original return window.\",\"### Standard Return Window\\n- Most products have a **30-day return window** from the date of delivery.\\n- Items must be unused, in original condition, and in original packaging.\\n- Proof of purchase (order ID) is required for all returns.\",\"### Category-Specific Return Windows\\n- **Electronics accessories** (laptop stands, cables, mounts): 60-day return window.\\n- **High-value electronics** (smart watches, tablets, laptops): 15-day return window only.\\n- **Footwear**: 30-day return window. Item must be unworn with no outdoor use.\\n- **Sports & fitness equipment**: 30-day return window. Non-returnable if used (hygiene policy).\"]}}]}",
+          "failure_reason": "Customer's refund request is urgent and requires supervisor judgment due to expired return window."
+        },
+        "recovery": null,
+        "ts": 1776606299.1001642
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-019",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-019",
+        "tool": "search_knowledge_base",
+        "arguments": {
+          "query": "return policy for electronics"
+        },
+        "result": {
+          "ok": true,
+          "snippet_count": 5
+        },
+        "recovery": null,
+        "ts": 1776606279.18688
+      },
+      {
+        "ticket_id": "TKT-019",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-019",
+          "message": "Hello Irene,\n\nThank you for reaching out! Our return policy for electronics varies by product type:\n- **High-value electronics** (like smart watches, tablets, and laptops) have a **15-day return window** from the delivery date.\n- **Electronics accessories** (such as cables and mounts) have a **60-day return window**.\n\nItems must be unused, in original condition, and in original packaging to be eligible for return. Proof of purchase (order ID) is required for all returns.\n\nAs for exchanges, we typically process returns first, and then you can place a new order for the desired item.\n\nIf you have any more questions or need further assistance, feel free to ask!\n\nBest regards,\nShopWave Support",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-019",
+          "confidence": 1.0
+        },
+        "recovery": null,
+        "ts": 1776606284.865349
+      }
+    ]
+  },
+  {
+    "ticket_id": "TKT-020",
+    "status": "completed",
+    "assistant_messages": [],
+    "tool_events": [
+      {
+        "ticket_id": "TKT-020",
+        "tool": "get_customer",
+        "arguments": {
+          "email": "james.wu@email.com"
+        },
+        "result": {
+          "ok": true,
+          "customer": {
+            "customer_id": "C010",
+            "name": "James Wu",
+            "email": "james.wu@email.com",
+            "phone": "+1-858-555-0199",
+            "tier": "standard",
+            "member_since": "2023-03-28",
+            "total_orders": 6,
+            "total_spent": 430.15,
+            "address": {
+              "street": "40 Harbor View",
+              "city": "San Diego",
+              "state": "CA",
+              "zip": "92101"
+            },
+            "notes": "No issues on record."
+          },
+          "recent_orders": [
+            {
+              "order_id": "ORD-1010",
+              "status": "shipped",
+              "order_date": "2024-03-12"
+            }
+          ]
+        },
+        "recovery": null,
+        "ts": 1776606281.282261
+      },
+      {
+        "ticket_id": "TKT-020",
+        "tool": "get_order",
+        "arguments": {
+          "order_id": "ORD-1010"
+        },
+        "result": {
+          "ok": true,
+          "order": {
+            "order_id": "ORD-1010",
+            "customer_id": "C010",
+            "product_id": "P003",
+            "quantity": 1,
+            "amount": 199.99,
+            "status": "shipped",
+            "order_date": "2024-03-12",
+            "delivery_date": null,
+            "return_deadline": null,
+            "refund_status": null,
+            "notes": "In transit. Expected delivery 2024-03-16. Tracking: TRK-88291."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606283.160228
+      },
+      {
+        "ticket_id": "TKT-020",
+        "tool": "get_product",
+        "arguments": {
+          "product_id": "P003"
+        },
+        "result": {
+          "ok": true,
+          "product": {
+            "product_id": "P003",
+            "name": "BrewMaster 3000 Coffee Maker",
+            "category": "home_appliances",
+            "price": 199.99,
+            "warranty_months": 24,
+            "return_window_days": 30,
+            "returnable": true,
+            "notes": "Warranty covers manufacturing defects only. Does not cover user damage."
+          }
+        },
+        "recovery": null,
+        "ts": 1776606284.866198
+      },
+      {
+        "ticket_id": "TKT-020",
+        "tool": "send_reply",
+        "arguments": {
+          "ticket_id": "TKT-020",
+          "message": "Hi James,\n\nThank you for reaching out! I see that you ordered the BrewMaster 3000 Coffee Maker on March 12, and it's currently in transit with an expected delivery date of March 16.\n\nSince the product is still on its way, I recommend waiting until it arrives to see if the issue persists. If it does, we can explore warranty options, as it comes with a 24-month warranty covering manufacturing defects.\n\nPlease let me know if you have any other questions or concerns!\n\nBest regards,\nShopWave Support",
+          "confidence": 0.9
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-020",
+          "confidence": 0.9
+        },
+        "recovery": null,
+        "ts": 1776606288.451138
+      }
+    ]
+  }
+]
